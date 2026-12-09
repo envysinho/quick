@@ -1,0 +1,740 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+/* Tablets in landscape (touch, wide). */
+@custom-variant tablet-land (@media (min-width: 64rem) and (pointer: coarse));
+/* Tablets in landscape follow the "Barra superior" preference saved in Perfil.
+   Computers (mouse) always keep the right-hand rail: the option does not exist there. */
+@custom-variant top-nav {
+  html[data-nav="top"] & {
+    @media (min-width: 64rem) and (pointer: coarse) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --color-bg: #0d1017;
+  --color-surface: #0a0d12;
+  --color-surface-hover: #080a0f;
+  --color-border: #ffffff29;
+  --color-border-subtle: #ffffff29;
+  --color-text: #ffffff;
+  --color-text-secondary: #ffffffbb;
+  --color-text-muted: #ffffff5e;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  /* iOS-style palette: grouped grey background, white cards, system purple accent */
+  --background: #f2f2f7;
+  --foreground: #1c1c1e;
+  --card: #ffffff;
+  --card-foreground: #1c1c1e;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1e;
+  /* Apple's high-contrast purple: white text on it passes WCAG AA (4.5:1). */
+  --primary: #6d3fd0;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e9ee;
+  --secondary-foreground: #1c1c1e;
+  --muted: #efeff4;
+  --muted-foreground: #6c6c70;
+  --accent: #e9e9ee;
+  --accent-foreground: #1c1c1e;
+  --destructive: #ff3b30;
+  --border: #e5e5ea;
+  --input: #d1d1d6;
+  --ring: #b9a3ec;
+  --chart-1: #6d3fd0;
+  --chart-2: #5856d6;
+  --chart-3: #ff9500;
+  --chart-4: #007aff;
+  --chart-5: #af52de;
+  --radius: 0.875rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c1c1e;
+  --sidebar-primary: #6d3fd0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efe9fb;
+  --sidebar-accent-foreground: #5a2fb0;
+  --sidebar-border: #e5e5ea;
+  --sidebar-ring: #b9a3ec;
+  /* Tonal surfaces for highlight cards (light → dark) */
+  --tone-1: #ffffff;
+  --tone-1-foreground: #1c1c1e;
+  --tone-2: #e9e9ee;
+  --tone-2-foreground: #1c1c1e;
+  --tone-3: #636366;
+  --tone-3-foreground: #ffffff;
+  --tone-4: #1c1c1e;
+  --tone-4-foreground: #ffffff;
+  /* iOS system colors (icon badges) */
+  --ios-blue: #007aff;
+  --ios-green: #34c759;
+  --ios-orange: #ff9500;
+  --ios-red: #ff3b30;
+  --ios-purple: #af52de;
+  --ios-teal: #30b0c7;
+  --ios-indigo: #5856d6;
+  --ios-pink: #ff2d55;
+  --ios-yellow: #ffcc00;
+  --ios-gray: #8e8e93;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.03);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-hover: #e8e8ed;
+  --color-border: #0000001a;
+  --color-border-subtle: #00000014;
+  --color-text: #1d1d1f;
+  --color-text-secondary: #3a3a3c;
+  --color-text-muted: #6e6e73;
+  --color-overlay: rgba(0, 0, 0, 0.4);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* layout handled by shadcn sidebar */
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-tone-1: var(--tone-1);
+  --color-tone-1-foreground: var(--tone-1-foreground);
+  --color-tone-2: var(--tone-2);
+  --color-tone-2-foreground: var(--tone-2-foreground);
+  --color-tone-3: var(--tone-3);
+  --color-tone-3-foreground: var(--tone-3-foreground);
+  --color-tone-4: var(--tone-4);
+  --color-tone-4-foreground: var(--tone-4-foreground);
+  --shadow-soft: var(--shadow-soft);
+  --color-ios-blue: var(--ios-blue);
+  --color-ios-green: var(--ios-green);
+  --color-ios-orange: var(--ios-orange);
+  --color-ios-red: var(--ios-red);
+  --color-ios-purple: var(--ios-purple);
+  --color-ios-teal: var(--ios-teal);
+  --color-ios-indigo: var(--ios-indigo);
+  --color-ios-pink: var(--ios-pink);
+  --color-ios-yellow: var(--ios-yellow);
+  --color-ios-gray: var(--ios-gray);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #f2f2f7;
+  --card: #1c1c1e;
+  --card-foreground: #f2f2f7;
+  --popover: #2c2c2e;
+  --popover-foreground: #f2f2f7;
+  --primary: #b794ff;
+  /* Dark text on the bright dark-mode purple: white would be hard to read. */
+  --primary-foreground: #1d0b45;
+  --secondary: #2c2c2e;
+  --secondary-foreground: #f2f2f7;
+  --muted: #2c2c2e;
+  --muted-foreground: #98989f;
+  --accent: #2c2c2e;
+  --accent-foreground: #f2f2f7;
+  --destructive: #ff453a;
+  --border: #38383a;
+  --input: #48484a;
+  --ring: #b794ff;
+  --chart-1: #b794ff;
+  --chart-2: #5e5ce6;
+  --chart-3: #ff9f0a;
+  --chart-4: #0a84ff;
+  --chart-5: #bf5af2;
+  --sidebar: #1c1c1e;
+  --sidebar-foreground: #f2f2f7;
+  --sidebar-primary: #b794ff;
+  --sidebar-primary-foreground: #1d0b45;
+  --sidebar-accent: #b794ff26;
+  --sidebar-accent-foreground: #d2bdff;
+  --sidebar-border: #38383a;
+  --sidebar-ring: #b794ff;
+  --tone-1: #1c1c1e;
+  --tone-1-foreground: #f2f2f7;
+  --tone-2: #2c2c2e;
+  --tone-2-foreground: #f2f2f7;
+  --tone-3: #3a3a3c;
+  --tone-3-foreground: #ffffff;
+  --tone-4: #48484a;
+  --tone-4-foreground: #ffffff;
+  --ios-blue: #0a84ff;
+  --ios-green: #30d158;
+  --ios-orange: #ff9f0a;
+  --ios-red: #ff453a;
+  --ios-purple: #bf5af2;
+  --ios-teal: #40c8e0;
+  --ios-indigo: #5e5ce6;
+  --ios-pink: #ff375f;
+  --ios-yellow: #ffd60a;
+  --ios-gray: #8e8e93;
+  --shadow-soft: none;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Liquid Glass (iOS 26 style) for floating chrome such as the bottom bar.
+ * Translucent fill + backdrop blur/saturation, a specular highlight on the top edge
+ * and a soft drop shadow. Falls back to a solid surface where blur is unsupported
+ * or the user asks for reduced transparency.
+ */
+.glass,
+.glass-tint {
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .desktop-search-alignment {
+    margin-left: max(0px, calc((100% - 40rem) / 2));
+    max-width: 40rem;
+  }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.36));
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(255 255 255 / 0.2),
+    0 10px 34px -10px rgb(16 18 20 / 0.28),
+    0 2px 6px rgb(16 18 20 / 0.06);
+}
+
+.dark .glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    0 10px 34px -10px rgb(0 0 0 / 0.65);
+}
+
+/* Large glass sheet (client card): more opaque than controls so text stays readable. */
+.glass-sheet {
+  background: rgb(242 242 247 / 0.78);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 -12px 40px -12px rgb(16 18 20 / 0.25);
+}
+
+.dark .glass-sheet {
+  background: rgb(28 28 30 / 0.72);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 -12px 40px -12px rgb(0 0 0 / 0.7);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-sheet {
+    background: rgb(242 242 247);
+  }
+  .dark .glass-sheet {
+    background: rgb(28 28 30);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-sheet {
+    background: rgb(242 242 247);
+  }
+  .dark .glass-sheet {
+    background: rgb(28 28 30);
+  }
+}
+
+/* Pull-down menu (form selects): Liquid Glass like the tab bar, with a stronger blur
+   because it floats over text. */
+.glass-menu {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.58), rgb(255 255 255 / 0.4));
+  border: 1px solid rgb(255 255 255 / 0.65);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.25),
+    0 18px 48px -12px rgb(16 18 20 / 0.32),
+    0 2px 8px rgb(16 18 20 / 0.06);
+}
+
+.dark .glass-menu {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.07));
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    0 18px 48px -12px rgb(0 0 0 / 0.75);
+}
+
+/* Highlighted option: the same bright "lens" used by the tab bar. */
+.glass-menu [data-highlighted] {
+  background: rgb(255 255 255 / 0.7);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 1);
+}
+
+.dark .glass-menu [data-highlighted] {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-menu {
+    background: rgb(250 250 252);
+  }
+  .dark .glass-menu {
+    background: rgb(44 44 46);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-menu {
+    background: rgb(250 250 252);
+  }
+  .dark .glass-menu {
+    background: rgb(44 44 46);
+  }
+}
+
+/* Selected item inside a glass surface: a brighter "lens" instead of a flat fill. */
+.glass-active {
+  background: rgb(255 255 255 / 0.78);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    0 2px 8px -2px rgb(16 18 20 / 0.18);
+}
+
+.dark .glass-active {
+  background: rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 2px 8px -2px rgb(0 0 0 / 0.5);
+}
+
+/* Sliding lens of the bottom bar: flat tint over the glass; grows while pressed/dragged. */
+.glass-lens {
+  /* Flat translucent grey, no shadow or highlight (as in the iOS tab bar). */
+  background: rgb(16 18 20 / 0.08);
+  transform-origin: center;
+  transition:
+    scale 280ms cubic-bezier(0.34, 1.45, 0.5, 1),
+    opacity 200ms ease;
+  will-change: transform;
+}
+
+.dark .glass-lens {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.glass-lens.is-pressed {
+  scale: 1.12 1.18;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-lens { transition: none; }
+}
+
+/* Tinted glass for the primary action (e.g. "Nueva venta"). */
+.glass-tint {
+  /* Solid first: older tablet browsers without color-mix() keep a visible button. */
+  background: var(--primary);
+  background: color-mix(in oklab, var(--primary) 80%, transparent);
+  color: var(--primary-foreground);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 10px 30px -8px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--card); }
+  .glass-tint { background: var(--primary); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--card); }
+  .glass-tint { background: var(--primary); }
+}
+
+/* Inicio: the one strong color block of the screen (iOS Wallet/Fitness-style hero). */
+.hero-today {
+  color: #ffffff;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.22), transparent 55%),
+    linear-gradient(135deg, var(--primary), color-mix(in oklab, var(--primary) 70%, var(--ios-indigo)));
+  box-shadow: 0 14px 32px -16px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+.dark .hero-today {
+  box-shadow: none;
+}
+
+/*
+ * Glass pop-ups (select menus, calendar): they grow out of the control that opened
+ * them with the same spring as the profile menu, and their rows arrive one by one.
+ * Keyframes run on mount, so the entrance always plays; base-ui waits for the exit.
+ */
+@keyframes glass-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes glass-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 -6px;
+  }
+}
+
+@keyframes glass-item-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.glass-pop {
+  transform-origin: var(--transform-origin, top center);
+  animation: glass-pop-in 420ms cubic-bezier(0.34, 1.3, 0.5, 1) both;
+}
+
+.glass-pop[data-ending-style] {
+  animation: glass-pop-out 180ms ease-in both;
+}
+
+.glass-pop-item {
+  animation: glass-item-in 300ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-pop,
+  .glass-pop[data-ending-style],
+  .glass-pop-item {
+    animation-duration: 1ms;
+  }
+}
+
+/*
+ * App color chosen in Perfil. Light values keep white text readable (WCAG AA);
+ * dark values are the bright iOS tones with dark text, like the default purple.
+ */
+html[data-accent="blue"] { --primary: #0066d6; --primary-foreground: #ffffff; --ring: #8ab8ee; --sidebar-primary: #0066d6; --sidebar-primary-foreground: #ffffff; }
+html[data-accent="blue"].dark { --primary: #0a84ff; --primary-foreground: #001a33; --ring: #0a84ff; --sidebar-primary: #0a84ff; --sidebar-primary-foreground: #001a33; }
+html[data-accent="green"] { --primary: #248a3d; --primary-foreground: #ffffff; --ring: #8fd0a0; --sidebar-primary: #248a3d; --sidebar-primary-foreground: #ffffff; }
+html[data-accent="green"].dark { --primary: #30d158; --primary-foreground: #00210a; --ring: #30d158; --sidebar-primary: #30d158; --sidebar-primary-foreground: #00210a; }
+html[data-accent="orange"] { --primary: #c93400; --primary-foreground: #ffffff; --ring: #f0a988; --sidebar-primary: #c93400; --sidebar-primary-foreground: #ffffff; }
+html[data-accent="orange"].dark { --primary: #ff9f0a; --primary-foreground: #2b1700; --ring: #ff9f0a; --sidebar-primary: #ff9f0a; --sidebar-primary-foreground: #2b1700; }
+html[data-accent="pink"] { --primary: #d30f45; --primary-foreground: #ffffff; --ring: #f29ab2; --sidebar-primary: #d30f45; --sidebar-primary-foreground: #ffffff; }
+html[data-accent="pink"].dark { --primary: #ff375f; --primary-foreground: #2b0010; --ring: #ff375f; --sidebar-primary: #ff375f; --sidebar-primary-foreground: #2b0010; }
+html[data-accent="indigo"] { --primary: #3634a3; --primary-foreground: #ffffff; --ring: #a5a4e6; --sidebar-primary: #3634a3; --sidebar-primary-foreground: #ffffff; }
+html[data-accent="indigo"].dark { --primary: #5e5ce6; --primary-foreground: #ffffff; --ring: #5e5ce6; --sidebar-primary: #5e5ce6; --sidebar-primary-foreground: #ffffff; }
+
+/* "Desactivar animaciones" (Perfil): everything appears at once, nothing moves. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+/*
+ * Phones: a lighter blur keeps the glass sheets and menus smooth while they slide in
+ * (a 40px backdrop blur over the whole width is the most expensive thing on screen),
+ * and their own GPU layer avoids repainting the page underneath on every frame.
+ */
+@media (max-width: 40rem) and (pointer: coarse) {
+  .glass-sheet {
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    will-change: transform;
+  }
+  .glass-menu {
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+
+.login-background {
+  --primary: #6d3fd0;
+  --primary-foreground: #fff;
+  --ring: #8458e0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/*
+ * Animated background: three soft colour pools (the login blues) drifting slowly behind the
+ * glass, like a lock-screen wallpaper. Only transforms move, so it stays cheap on phones.
+ */
+.login-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.login-aurora span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(64px);
+  will-change: transform;
+}
+
+.login-aurora span:nth-child(1) {
+  width: min(36rem, 95vw);
+  margin: -26rem 0 0 -30rem;
+  background: color-mix(in srgb, var(--primary) 38%, transparent);
+  animation: login-drift-a 26s ease-in-out infinite alternate;
+}
+
+.login-aurora span:nth-child(2) {
+  width: min(30rem, 85vw);
+  margin: 2rem 0 0 -4rem;
+  background: rgb(168 120 240 / 0.34);
+  animation: login-drift-b 32s ease-in-out infinite alternate;
+}
+
+.login-aurora span:nth-child(3) {
+  width: min(22rem, 70vw);
+  margin: -12rem 0 0 4rem;
+  background: color-mix(in srgb, var(--primary) 22%, rgb(200 160 255 / 0.25));
+  animation: login-drift-c 22s ease-in-out infinite alternate;
+}
+
+.dark .login-aurora span:nth-child(1) { background: color-mix(in srgb, var(--primary) 30%, transparent); }
+.dark .login-aurora span:nth-child(2) { background: rgb(168 120 240 / 0.22); }
+.dark .login-aurora span:nth-child(3) { background: color-mix(in srgb, var(--primary) 20%, transparent); }
+
+@keyframes login-drift-a {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18vw, 10vh) scale(1.15); }
+  100% { transform: translate(6vw, 22vh) scale(0.95); }
+}
+
+@keyframes login-drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20vw, -14vh) scale(1.1); }
+  100% { transform: translate(-8vw, -26vh) scale(1.2); }
+}
+
+@keyframes login-drift-c {
+  0% { transform: translate(0, 0) scale(0.9); }
+  50% { transform: translate(-14vw, 18vh) scale(1.2); }
+  100% { transform: translate(10vw, 8vh) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-aurora span { animation: none; }
+}
+
+html[data-motion="off"] .login-aurora span { animation: none; }
+
+/*
+ * Main action ("Ingresar"): tinted Liquid Glass, as Apple's prominent glass buttons —
+ * translucent accent blue with a specular top edge and a soft glow, not a flat fill.
+ */
+.login-cta {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--primary);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary) 62%, transparent),
+    color-mix(in oklab, var(--primary) 86%, transparent)
+  );
+  border: 1px solid rgb(255 255 255 / 0.35);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 18px rgb(255 255 255 / 0.12),
+    0 12px 30px -10px color-mix(in oklab, var(--primary) 65%, transparent);
+  transition: scale 300ms cubic-bezier(0.34, 1.45, 0.5, 1), box-shadow 200ms ease;
+}
+
+/* Specular sheen across the top half of the glass. */
+.login-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+
+.login-cta:active:not(:disabled) {
+  scale: 0.96;
+}
+
+.dark .login-cta {
+  color: var(--primary-foreground);
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .login-cta { background: var(--primary); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .login-cta { background: var(--primary); }
+}
+
+/* Focused field: the bright lens used for the selected item, instead of a flat tint. */
+.login-card .login-row {
+  transition: background-color 200ms ease;
+}
+
+.login-card .login-row:focus-within {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.dark .login-card .login-row:focus-within {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.login-card .login-row + .login-row {
+  box-shadow: inset 0 1px 0 rgb(16 18 20 / 0.08);
+}
+
+.dark .login-card .login-row + .login-row {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+
+.dark .login-background {
+  --primary: #b794ff;
+  --primary-foreground: #1d0b45;
+  --ring: #b794ff;
+}
+
+.login-entry-display { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-motion="off"]) .login-entry:has(.login-entry-display) input {
+    color: transparent;
+    caret-color: var(--foreground);
+  }
+
+  html:not([data-motion="off"]) .login-entry-display { display: block; }
+
+  /* Each new character (or password dot) fades in where it sits; no movement. */
+  .login-entry-character {
+    animation: login-character-in 320ms ease-out both;
+  }
+}
+
+@keyframes login-character-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick · tienda</title>
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <!--
+      Boot loader styles. Kept here (not in Tailwind) because the loader is shown before
+      either interface's stylesheet exists: while the bundle downloads and while an
+      interface chunk loads (see src/Root.jsx → LoadingScreen, which reuses these classes).
+    -->
+    <style>
+      .boot-loader {
+        --boot-bg: #f2f2f7;
+        --boot-muted: #6e6e73;
+        --boot-track: rgba(0, 0, 0, 0.08);
+        --boot-fill: #6d3fd0;
+        --boot-fill-hi: #9b7af0;
+        --boot-glow: rgba(124, 77, 224, 0.55);
+        --boot-edge: rgba(255, 255, 255, 0.7);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: var(--boot-bg);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+      }
+      .boot-loader[data-theme="dark"] {
+        --boot-bg: #000000;
+        --boot-muted: #a1a1a6;
+        --boot-track: rgba(255, 255, 255, 0.12);
+        --boot-fill: #b794ff;
+        --boot-fill-hi: #d9c7ff;
+        --boot-glow: rgba(183, 148, 255, 0.6);
+        --boot-edge: rgba(255, 255, 255, 0.22);
+      }
+      .boot-brand {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--boot-muted);
+      }
+      /* Glass track: translucent, with a bright top edge. Overflow stays visible so the glow can spill out. */
+      .boot-bar {
+        position: relative;
+        width: min(220px, 60vw);
+        height: 8px;
+        border-radius: 999px;
+        background: var(--boot-track);
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12), 0 1px 0 var(--boot-edge);
+      }
+      /* Fills up quickly, then slows down near the end while the app finishes loading. */
+      .boot-bar-fill {
+        position: relative;
+        height: 100%;
+        width: 0;
+        overflow: hidden;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--boot-fill-hi), var(--boot-fill));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          0 0 10px var(--boot-glow),
+          0 0 26px var(--boot-glow);
+        animation: boot-fill 2.4s cubic-bezier(0.2, 0.8, 0.3, 1) forwards, boot-bloom 1.6s ease-in-out infinite alternate;
+      }
+      /* Light sweeping along the bar while it loads. */
+      .boot-bar-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+        transform: translateX(-100%);
+        animation: boot-sheen 1.5s ease-in-out infinite;
+      }
+      @keyframes boot-bloom {
+        from { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 8px var(--boot-glow), 0 0 18px var(--boot-glow); }
+        to { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 14px var(--boot-glow), 0 0 36px var(--boot-glow); }
+      }
+      @keyframes boot-sheen {
+        to { transform: translateX(100%); }
+      }
+      @keyframes boot-fill {
+        0% { width: 0; }
+        60% { width: 75%; }
+        100% { width: 94%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-bar-fill { animation: none; width: 70%; }
+        .boot-bar-fill::after { animation: none; display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-loader" role="status" aria-label="Cargando">
+        <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+      </div>
+    </div>
+    <script>
+      // Match the loader to the saved theme before anything else renders.
+      try {
+        if (localStorage.getItem("gym-theme") === "dark") {
+          document.querySelector(".boot-loader").setAttribute("data-theme", "dark");
+        }
+      } catch (error) {
+        // Storage unavailable: keep the light loader.
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
