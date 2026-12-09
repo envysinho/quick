@@ -528,6 +528,72 @@ html[data-accent="pink"] { --primary: #d30f45; --primary-foreground: #ffffff; --
 html[data-accent="pink"].dark { --primary: #ff375f; --primary-foreground: #2b0010; --ring: #ff375f; --sidebar-primary: #ff375f; --sidebar-primary-foreground: #2b0010; }
 html[data-accent="indigo"] { --primary: #3634a3; --primary-foreground: #ffffff; --ring: #a5a4e6; --sidebar-primary: #3634a3; --sidebar-primary-foreground: #ffffff; }
 html[data-accent="indigo"].dark { --primary: #5e5ce6; --primary-foreground: #ffffff; --ring: #5e5ce6; --sidebar-primary: #5e5ce6; --sidebar-primary-foreground: #ffffff; }
+/* "Chicha": rosa fluorescente de los carteles populares peruanos. En claro va más profundo para que el texto blanco se lea. */
+html[data-accent="chicha"] { --primary: #d10a68; --primary-foreground: #ffffff; --ring: #ff9ccb; --sidebar-primary: #d10a68; --sidebar-primary-foreground: #ffffff; }
+html[data-accent="chicha"].dark { --primary: #ff3fa4; --primary-foreground: #2b0018; --ring: #ff3fa4; --sidebar-primary: #ff3fa4; --sidebar-primary-foreground: #2b0018; }
+/*
+ * "Chicha neón", como los carteles chicha: letras en degradado fucsia → naranja → amarillo sobre
+ * verde limón ácido. Va en los rellenos (botones, "+", interruptores) y en la tarjeta de Ingresos.
+ * Texto e íconos van en un solo tono para que se lean; el texto sobre el degradado va oscuro porque
+ * el blanco no se lee sobre el amarillo.
+ */
+html[data-accent="neon"] {
+  --primary: #c8005f;
+  --primary-foreground: #1a0012;
+  --ring: #ff7ac0;
+  --sidebar-primary: #c8005f;
+  --sidebar-primary-foreground: #1a0012;
+  --chicha-pink: #ff1fa2;
+  --chicha-orange: #ff5a1f;
+  --chicha-yellow: #ffd400;
+  --chicha-lime: #b4ff1f;
+  --accent-gradient: linear-gradient(115deg, var(--chicha-pink) 0%, var(--chicha-orange) 48%, var(--chicha-yellow) 100%);
+  /* The "cartel" look of the Ingresos card, also used by the "+" buttons. */
+  --chicha-poster:
+    radial-gradient(90% 120% at 0% 0%, var(--chicha-pink) 0%, transparent 60%),
+    radial-gradient(80% 110% at 55% 0%, var(--chicha-orange) 0%, transparent 60%),
+    radial-gradient(90% 120% at 100% 10%, var(--chicha-yellow) 0%, transparent 65%),
+    linear-gradient(180deg, var(--chicha-yellow), var(--chicha-lime));
+}
+html[data-accent="neon"].dark {
+  --primary: #ff4fae;
+  --ring: #ff4fae;
+  --sidebar-primary: #ff4fae;
+}
+html[data-accent="neon"] .bg-primary {
+  background-image: var(--accent-gradient);
+  color: var(--primary-foreground);
+}
+html[data-accent="neon"] .glass-tint {
+  background: var(--chicha-poster);
+  color: var(--primary-foreground);
+  border-color: rgb(255 255 255 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 10px 30px -8px rgb(255 31 162 / 0.55),
+    0 6px 26px -10px rgb(180 255 31 / 0.6);
+}
+
+/* Same poster look on the profile photo button (the progress bar of Imparables keeps the diagonal one). */
+html[data-accent="neon"] .accent-poster {
+  background-image: var(--chicha-poster);
+}
+
+/* Ingresos: cartel chicha — verde limón de fondo que se enciende en fucsia, naranja y amarillo. */
+html[data-accent="neon"] .hero-today {
+  color: #1a0012;
+  background: var(--chicha-poster);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 14px 34px -14px rgb(180 255 31 / 0.75),
+    0 10px 30px -16px rgb(255 31 162 / 0.6);
+}
+html[data-accent="neon"] .hero-today [class*="text-white"] {
+  color: rgb(26 0 18 / 0.78);
+}
+html[data-accent="neon"] .hero-today [class*="bg-white"] {
+  background-color: rgb(26 0 18 / 0.12);
+}
 
 /* "Desactivar animaciones" (Perfil): everything appears at once, nothing moves. */
 html[data-motion="off"] *,

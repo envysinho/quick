@@ -227,7 +227,7 @@ function Profile({ isDark, onToggleTheme }) {
               </span>
             </button>
             <span
-              className="pointer-events-none absolute right-0 bottom-1 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-card"
+              className="pointer-events-none absolute right-0 bottom-1 accent-poster flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-card"
               aria-hidden="true"
             >
               <Camera className="size-4.5" weight="fill" />
@@ -405,7 +405,7 @@ function Profile({ isDark, onToggleTheme }) {
                       "flex size-10 items-center justify-center rounded-full text-white transition-transform duration-300 ease-[cubic-bezier(0.34,1.45,0.5,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-90",
                       selected && "scale-110 ring-2 ring-offset-2 ring-offset-card"
                     )}
-                    style={{ backgroundColor: option.swatch, "--tw-ring-color": option.swatch }}
+                    style={{ background: option.swatch, "--tw-ring-color": option.ring ?? option.swatch }}
                   >
                     {selected && <CheckIcon className="size-5" weight="bold" />}
                   </button>

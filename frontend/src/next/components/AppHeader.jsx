@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChatDots, ChevronRight, LogOut, Moon, Search, ShieldCheck, Sun, X } from "@/next/components/icons";
-import { NAV_ITEMS } from "@/next/components/AppSidebar";
+import { NAV_ITEMS } from "@/next/components/nav-items";
 import { BOTTOM_TAB_IDS } from "@/next/components/BottomNav";
 import { cn } from "@/lib/utils";
 import { SidebarTrigger } from "@/next/components/ui/sidebar";

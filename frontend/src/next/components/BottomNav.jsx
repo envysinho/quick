@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LayoutGrid, PackagePlus, Plus, RefreshCw, ShoppingCart, UserPlus } from "@/next/components/icons";
-import { NAV_ITEMS } from "@/next/components/AppSidebar";
+import { NAV_ITEMS } from "@/next/components/nav-items";
 import { useAuth } from "@/contexts/AuthContext";
 import { animateLens, lensFrame } from "./navigationLens";
 import { cn } from "@/lib/utils";

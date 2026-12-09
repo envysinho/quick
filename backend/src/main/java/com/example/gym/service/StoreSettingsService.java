@@ -23,10 +23,10 @@ public class StoreSettingsService {
 
     public StoreSettingsService(
             StoreSettingsRepository repository,
-            @Value("${app.store.name:Quick}") String defaultName,
+            @Value("${app.store.name:quick}") String defaultName,
             @Value("${app.store.ruc:}") String defaultRuc) {
         this.repository = repository;
-        this.defaultName = defaultName == null || defaultName.isBlank() ? "Quick" : defaultName.trim();
+        this.defaultName = defaultName == null || defaultName.isBlank() ? "quick" : defaultName.trim();
         this.defaultRuc = defaultRuc == null || defaultRuc.isBlank() ? null : defaultRuc.trim();
     }
 

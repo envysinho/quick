@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Plus } from "@/next/components/icons";
-import { NAV_ITEMS } from "@/next/components/AppSidebar";
+import { NAV_ITEMS } from "@/next/components/nav-items";
 import { BOTTOM_TAB_IDS, CREATE_ACTIONS } from "@/next/components/BottomNav";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";

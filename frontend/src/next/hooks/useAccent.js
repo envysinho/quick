@@ -10,6 +10,15 @@ export const ACCENTS = [
   { id: "orange", label: "Naranja", swatch: "#c93400" },
   { id: "pink", label: "Rosa", swatch: "#d30f45" },
   { id: "indigo", label: "Índigo", swatch: "#3634a3" },
+  { id: "chicha", label: "Chicha", swatch: "#ff2e93" },
+  {
+    id: "neon",
+    label: "Chicha neón",
+    // Same poster gradient as the Ingresos card and the "+" buttons (see --chicha-poster in global.css).
+    swatch:
+      "radial-gradient(90% 120% at 0% 0%, #ff1fa2 0%, transparent 60%), radial-gradient(80% 110% at 55% 0%, #ff5a1f 0%, transparent 60%), radial-gradient(90% 120% at 100% 10%, #ffd400 0%, transparent 65%), linear-gradient(180deg, #ffd400, #b4ff1f)",
+    ring: "#ff1fa2",
+  },
 ];
 
 export function getStoredAccent() {
