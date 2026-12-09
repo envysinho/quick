@@ -9,6 +9,5 @@ public enum Role {
     // Shown as "Supervisor": runs the daily operation. Unlike the owner, it can't change prices or costs,
     // see reports, cancel accounts, delete clients or products, or edit the shop's data.
     ADMIN,
-    USER,
-    ACCESS
+    USER
 }

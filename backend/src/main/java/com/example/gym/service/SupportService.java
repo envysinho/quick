@@ -198,9 +198,9 @@ public class SupportService {
         return SupportMessageResponse.from(messages.save(new SupportMessage(conversationUserId, senderId, text)));
     }
 
-    /** Anyone who works in the app can write to support, except the support account itself and kiosk accounts. */
+    /** Anyone who works in the app can write to support, except the support account itself. */
     private void requireParticipant(User actor) {
-        if (isAgent(actor) || actor.getRole() == Role.ACCESS) {
+        if (isAgent(actor)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No disponible para esta cuenta");
         }
     }

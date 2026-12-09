@@ -170,9 +170,6 @@ public class ReportService {
                     totals.addCost(movement);
                 }
                 case ACCOUNT_PAYMENT -> totals.accountPayments = totals.accountPayments.add(movement.getAmount());
-                default -> {
-                    // Legacy membership movements are not part of the shop's numbers.
-                }
             }
         }
         return totals;

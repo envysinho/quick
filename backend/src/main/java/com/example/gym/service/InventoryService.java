@@ -295,8 +295,9 @@ public class InventoryService {
         return trimmed == null ? base : base + " · " + trimmed;
     }
 
+    /** Reads the product with its row locked: every caller here changes the stock or the product. */
     private Product getProductOrThrow(Long id) {
-        return productRepository.findById(id)
+        return productRepository.findByIdForUpdate(id)
                 .filter(product -> !product.isDeleted())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado"));
     }

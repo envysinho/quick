@@ -11,13 +11,10 @@ import com.example.gym.dto.ClientResponse;
 import com.example.gym.dto.CreateClientRequest;
 import com.example.gym.dto.UpdateClientRequest;
 import com.example.gym.entity.Client;
-import com.example.gym.entity.ClientMembership;
 import com.example.gym.entity.User;
-import com.example.gym.model.MembershipStatus;
 import com.example.gym.dto.AccountSummaryResponse;
 import com.example.gym.model.AccountStatus;
 import com.example.gym.repository.AccountRepository;
-import com.example.gym.repository.ClientMembershipRepository;
 import com.example.gym.repository.ClientRepository;
 import com.example.gym.repository.MovementRepository;
 
@@ -25,22 +22,16 @@ import com.example.gym.repository.MovementRepository;
 public class ClientService {
 
     private final ClientRepository clientRepository;
-    private final ClientMembershipRepository clientMembershipRepository;
     private final MovementRepository movementRepository;
     private final AccountRepository accountRepository;
-    private final MembershipStatusService membershipStatusService;
 
     public ClientService(
             ClientRepository clientRepository,
-            ClientMembershipRepository clientMembershipRepository,
             MovementRepository movementRepository,
-            AccountRepository accountRepository,
-            MembershipStatusService membershipStatusService) {
+            AccountRepository accountRepository) {
         this.clientRepository = clientRepository;
-        this.clientMembershipRepository = clientMembershipRepository;
         this.movementRepository = movementRepository;
         this.accountRepository = accountRepository;
-        this.membershipStatusService = membershipStatusService;
     }
 
     @Transactional(readOnly = true)
@@ -60,6 +51,7 @@ public class ClientService {
         Client client = new Client();
         applyFields(client, request.firstName(), request.lastName(),
                 request.phone(), request.documentId());
+        ensurePhoneIsFree(client);
         client.setActive(request.active() == null || request.active());
         client.setCreatedBy(createdBy);
         return toResponse(clientRepository.save(client));
@@ -70,6 +62,7 @@ public class ClientService {
         Client client = getClientOrThrow(id);
         applyFields(client, request.firstName(), request.lastName(),
                 request.phone(), request.documentId());
+        ensurePhoneIsFree(client);
         if (request.active() != null) {
             client.setActive(request.active());
         }
@@ -83,13 +76,10 @@ public class ClientService {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT, "El cliente tiene una cuenta abierta. Ciérrala o cancélala antes de eliminarlo.");
         }
-        // Soft delete: the client disappears from the lists, but their sales, memberships and
-        // attendances stay, so reports and past movements keep the client's name.
+        // Soft delete: the client disappears from the lists, but their sales and accounts stay,
+        // so reports and past movements keep the client's name.
         client.setDeletedAt(java.time.Instant.now());
         client.setActive(false);
-        clientMembershipRepository
-                .findByClientIdAndStatusIn(client.getId(), List.of(MembershipStatus.ACTIVE, MembershipStatus.PENDING))
-                .forEach(membership -> membership.setStatus(MembershipStatus.CANCELLED));
         clientRepository.save(client);
     }
 
@@ -115,8 +105,22 @@ public class ClientService {
             String documentId) {
         client.setFirstName(firstName.trim());
         client.setLastName(lastName.trim());
-        client.setPhone(trimToNull(phone));
+        client.setPhone(normalizePhone(phone));
         client.setDocumentId(trimToNull(documentId));
+    }
+
+    /** Spaces, dashes and dots are noise: "999 123 456" and "999-123-456" are the same number. */
+    private String normalizePhone(String value) {
+        String trimmed = trimToNull(value);
+        return trimmed == null ? null : trimToNull(trimmed.replaceAll("[\\s\\-.()]", ""));
+    }
+
+    /** One phone, one client (clients that were deleted do not count). The database has the same rule as a safety net. */
+    private void ensurePhoneIsFree(Client client) {
+        if (client.getPhone() != null && clientRepository.existsByPhoneAndDeletedAtIsNullAndIdNot(
+                client.getPhone(), client.getId() == null ? -1L : client.getId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya hay un cliente con ese teléfono");
+        }
     }
 
     private String trimToNull(String value) {

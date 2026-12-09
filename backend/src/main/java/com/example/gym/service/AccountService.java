@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -114,7 +115,12 @@ public class AccountService {
         account.setClient(client);
         account.setDueDate(request.dueDate());
         account.setCreatedBy(actor);
-        return AccountSummaryResponse.from(accountRepository.save(account), today());
+        try {
+            // Flushed here so the database's "one open account per client" rule answers now, not at commit.
+            return AccountSummaryResponse.from(accountRepository.saveAndFlush(account), today());
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El cliente ya tiene una cuenta abierta");
+        }
     }
 
     @Transactional
@@ -148,7 +154,8 @@ public class AccountService {
                     "La cuenta está vencida y tiene saldo pendiente. Debe pagar el saldo antes de cargar más compras.");
         }
 
-        Product product = productRepository.findById(request.productId())
+        // Locked: another sale of the same product waits for this one, so the stock check below is reliable.
+        Product product = productRepository.findByIdForUpdate(request.productId())
                 .filter(p -> p.getDeletedAt() == null)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado"));
         if (product.getStock() < request.quantity()) {
@@ -282,7 +289,8 @@ public class AccountService {
         accountRepository.save(account);
 
         if (charge.getProduct() != null) {
-            Product product = charge.getProduct();
+            Product product = productRepository.findByIdForUpdate(charge.getProduct().getId())
+                    .orElse(charge.getProduct());
             product.setStock(product.getStock() + charge.getQuantity());
             productRepository.save(product);
             inventoryService.recordSaleReversal(product, charge.getQuantity());

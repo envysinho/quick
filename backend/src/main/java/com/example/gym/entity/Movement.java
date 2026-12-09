@@ -16,12 +16,19 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "movements")
+@Table(
+        name = "movements",
+        indexes = {
+        @Index(name = "idx_movements_created", columnList = "created_at"),
+        @Index(name = "idx_movements_client", columnList = "client_id"),
+        @Index(name = "idx_movements_type_ref", columnList = "type, reference_id")
+        })
 public class Movement {
 
     @Id

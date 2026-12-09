@@ -6,6 +6,5 @@ import java.math.BigDecimal;
 public record ProfileStatsResponse(
         long salesToday,
         long salesThisMonth,
-        BigDecimal amountThisMonth,
-        long attendancesThisMonth) {
+        BigDecimal amountThisMonth) {
 }

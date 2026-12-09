@@ -13,7 +13,6 @@ import com.example.gym.dto.ProfileStatsResponse;
 import com.example.gym.dto.UpdateProfileRequest;
 import com.example.gym.dto.UserResponse;
 import com.example.gym.entity.User;
-import com.example.gym.repository.ClientAttendanceRepository;
 import com.example.gym.repository.MovementRepository;
 import com.example.gym.repository.UserRepository;
 
@@ -26,15 +25,12 @@ public class ProfileService {
 
     private final UserRepository userRepository;
     private final MovementRepository movementRepository;
-    private final ClientAttendanceRepository attendanceRepository;
 
     public ProfileService(
             UserRepository userRepository,
-            MovementRepository movementRepository,
-            ClientAttendanceRepository attendanceRepository) {
+            MovementRepository movementRepository) {
         this.userRepository = userRepository;
         this.movementRepository = movementRepository;
-        this.attendanceRepository = attendanceRepository;
     }
 
     @Transactional
@@ -74,7 +70,6 @@ public class ProfileService {
         return new ProfileStatsResponse(
                 movementRepository.countByCreatedByIdBetween(actor.getId(), dayStart, dayEnd),
                 movementRepository.countByCreatedByIdBetween(actor.getId(), monthStartInstant, monthEnd),
-                movementRepository.sumAmountByCreatedByIdBetween(actor.getId(), monthStartInstant, monthEnd),
-                attendanceRepository.countByRegisteredByIdAndAttendanceDateBetween(actor.getId(), monthStart, today));
+                movementRepository.sumAmountByCreatedByIdBetween(actor.getId(), monthStartInstant, monthEnd));
     }
 }

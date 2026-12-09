@@ -50,7 +50,7 @@ public class MovementTypeSchemaMigration implements ApplicationRunner {
         jdbcTemplate.execute("""
                 ALTER TABLE movements
                 ADD CONSTRAINT movements_type_check
-                CHECK (type IN ('MEMBERSHIP_SALE', 'MEMBERSHIP_RENEWAL', 'PRODUCT_SALE', 'ACCOUNT_SALE', 'ACCOUNT_PAYMENT'))
+                CHECK (type IN ('PRODUCT_SALE', 'ACCOUNT_SALE', 'ACCOUNT_PAYMENT'))
                 """);
     }
 }

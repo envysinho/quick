@@ -11,13 +11,18 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /** A product taken on credit. The name and price are copied so the history survives catalog edits. */
 @Entity
-@Table(name = "account_charges")
+@Table(
+        name = "account_charges",
+        indexes = {
+        @Index(name = "idx_charges_account", columnList = "account_id")
+        })
 public class AccountCharge {
 
     @Id

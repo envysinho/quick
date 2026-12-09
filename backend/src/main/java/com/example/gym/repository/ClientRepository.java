@@ -11,5 +11,9 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
 
     long countByDeletedAtIsNull();
 
+    /** Another live client with this phone (the id is null when creating). */
+    boolean existsByPhoneAndDeletedAtIsNullAndIdNot(String phone, Long id);
+
+
     long countByCreatedAtGreaterThanEqualAndCreatedAtLessThan(java.time.Instant start, java.time.Instant end);
 }

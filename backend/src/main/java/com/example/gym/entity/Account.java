@@ -16,6 +16,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -25,7 +26,12 @@ import jakarta.persistence.Table;
  * it closes by itself when the balance reaches zero. The balance is charged_total - paid_total.
  */
 @Entity
-@Table(name = "accounts")
+@Table(
+        name = "accounts",
+        indexes = {
+        @Index(name = "idx_accounts_client", columnList = "client_id"),
+        @Index(name = "idx_accounts_status_due", columnList = "status, due_date")
+        })
 public class Account {
 
     @Id
