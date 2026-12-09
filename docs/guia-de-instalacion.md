@@ -9,7 +9,7 @@ Pasos para correr M Club Gym en local y desplegarlo. La descripción general del
 
 ## Requisitos
 
-- Node.js 18+
+- Node.js 20+ y pnpm
 - Java 21
 - Maven
 - Docker y Docker Compose, recomendado para PostgreSQL local persistente
@@ -66,8 +66,8 @@ mvn spring-boot:run
 
 ```bash
 cd frontend
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Los usuarios de arranque los crea el backend la primera vez; cambia sus contraseñas antes de usar el sistema con datos reales.
